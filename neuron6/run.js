@@ -1,0 +1,11 @@
+'use strict';
+const { make } = require('../neuron5/src/config');
+const { World } = require('../neuron5/src/world');
+const { Brain6 } = require('./brain');
+const seed = Number(process.argv[2]), mode = process.argv[3] || 'memory';
+if (!Number.isSafeInteger(seed)) throw Error('node run.js <сид> [memory|immediate|random|off]');
+const cfg = make({BG:1,SPEAK:1,SPX:1,MAP:0,HLAG:10,INV:1,SPT:1,NAV:1,SEAS:1});
+const w = new World(cfg,seed), brain = new Brain6(cfg,w,seed,mode);
+for(let t=0;t<cfg.ROUNDS;t++) brain.step();
+const {comfort,seas} = w.result();
+console.log(JSON.stringify({seed,mode,comfort,seas,places:brain.episodes?.places}));
