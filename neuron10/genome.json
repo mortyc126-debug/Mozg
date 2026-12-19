@@ -1,0 +1,8 @@
+{
+  "decay": 0.8,
+  "gain": 2,
+  "risk": 1,
+  "memory": 64,
+  "stops": 1,
+  "horizon": 140
+}
